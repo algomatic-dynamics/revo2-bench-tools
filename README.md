@@ -7,6 +7,7 @@ Zennの記事「Unitree G1にBrainCo Revo2を付ける」で使った、卓上�
 | `revo2_bracket_block.stl`・`.step` | G1用の取り付けアダプタごと、ハンドを机に立てるためのブロック(3Dプリント用) |
 | `build_block.py` | 上のブロックを作るCadQueryのスクリプト(寸法を変えたい時に使います) |
 | `revo2_janken.py` | 指だけでじゃんけん(グー・チョキ・パー)をするスクリプト |
+| `revo2_heart.py` | 指だけで、両手のハートの形を作るスクリプト |
 
 ## ブロック
 
@@ -42,6 +43,17 @@ python3 revo2_janken.py /dev/ttyUSB1 --hand right --te c  # g = グー、c = チ
 ```
 
 ハンドを台に固定して、指のまわりに物を置かずに動かしてください。
+
+## ハートのスクリプト
+
+両手のハート(親指を下のV、四指を上の山にする形)の、指の形だけを作ります。`revo2_janken.py`と同じフォルダに置いて使います。
+
+```bash
+python3 revo2_heart.py --left /dev/ttyUSB0 --right /dev/ttyUSB1
+python3 revo2_heart.py --left /dev/ttyUSB0 --hold 10   # 片手だけ。形を10秒保ちます
+```
+
+この形の時だけ、親指の回しを900まで使います(じゃんけんのスクリプトの上限は500です)。四指を握りこむと、指が親指に引っかかるおそれがあるので、四指の値を深くしないでください。機体に付けたまま動かす時は、腕を体から離します。
 
 ## 注意
 
