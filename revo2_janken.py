@@ -36,7 +36,7 @@ class Revo2:
         self.ser.write(body + crc16(body))
         r = self.ser.read(n)
         if len(r) < n or crc16(r[:-2]) != r[-2:]:
-            raise RuntimeError(f"応答がおかしい: {r.hex() or 'なし'}")
+            raise RuntimeError(f"応答がおかしい: {r.hex() or 'なし(ポートと--handの組み合わせ・電源を確かめる)'}")
         return r
 
     def get_pos(self) -> list:
