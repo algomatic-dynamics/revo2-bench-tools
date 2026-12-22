@@ -42,7 +42,7 @@ python3 revo2_janken.py /dev/ttyUSB0 --hand left          # 出す手は、く�
 python3 revo2_janken.py /dev/ttyUSB1 --hand right --te c  # g = グー、c = チョキ、p = パー
 ```
 
-ハンドを台に固定して、指のまわりに物を置かずに動かしてください。
+ハンドを台に固定して、指のまわりに物を置かずに動かしてください。動いている指の間に、手を入れないでください。
 
 ## ハートのスクリプト
 
