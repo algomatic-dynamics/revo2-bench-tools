@@ -4,11 +4,11 @@ G1用の取り付けアダプタは、コの字の形をしていて、片方の
 このブロックは、その2枚の壁の間に入り、手首の代わりにアダプタを受ける。
 
 - アダプタの4つの穴からのM3のねじを、ブロックに埋めたM3のナット4個で受ける(ナットは横の溝から差し込む)
-- 下の面に1/4インチのナットを入れる(横の溝から差し込む)。カメラ用の雲台に載せると、ハンドが上を向く
+- 端の面の穴から、雲台のねじ(1/4インチ)が入る。受けるナットは、横の溝から差し込む。カメラ用の雲台に載せると、ハンドが上を向く
 - 座標は、アダプタの図面に合わせてある(ハンドの軸 = +Y、ねじを受ける面 = -Zの側)
 
 実行: python3 build_block.py  → revo2_bracket_block.stl / .step(CadQueryが要る: pip install cadquery)
-印刷: ねじを受ける面(大きい平面)を下にする。サポートは要らない
+印刷: ねじを受ける面(M3のねじの穴が4つある面)を下にする。サポートは要らない
 """
 import math
 import os
@@ -48,7 +48,7 @@ def build():
         hexp = cq.Workplane("XY", origin=(x, y, Z_PAD + M3_FLOOR)) \
             .polygon(6, M3_NUT_AF / math.cos(math.radians(30))).extrude(M3_NUT_T)
         blk = blk.cut(hole).cut(slot).cut(hexp)
-    # 1/4インチ: 下の面から雲台のねじが入る。ナットは+Xの側から差し込む
+    # 1/4インチ: 端の面から雲台のねじが入る。ナットは+Xの側から差し込む
     qslot = cq.Workplane("XY").box(X_HALF + 1, Q_SLOT_T, Q_NUT_AF, centered=False) \
         .translate((0, Y0 + Q_FLOOR, Z_MID - Q_NUT_AF / 2))
     qhex = (cq.Workplane("XZ", origin=(0, Y0 + Q_FLOOR + Q_SLOT_T, 0)).center(0, Z_MID)
