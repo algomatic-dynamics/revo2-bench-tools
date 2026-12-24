@@ -45,7 +45,7 @@ class Revo2:
         return [int.from_bytes(r[3 + 2 * i:5 + 2 * i], "big") for i in range(6)]
 
     def set_pos(self, pos, ms: int = 1, rot_max: int = THUMB_ROT_MAX) -> None:
-        """6本の指の目標を書く。時間を短くすると、最速で動く"""
+        """6つの軸の目標を書く。時間を短くすると、最速で動く"""
         pos = [pos[0], min(pos[1], rot_max)] + list(pos[2:])
         vals = [v for p in pos for v in (int(p), ms)]
         self._xfer(bytes([0x10]) + (1010).to_bytes(2, "big") + (12).to_bytes(2, "big") + bytes([24])
